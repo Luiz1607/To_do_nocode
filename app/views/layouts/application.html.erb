@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Todo App" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+    <header class="border-b border-slate-200 bg-white">
+      <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+        <%= link_to "Todo App", root_path, class: "text-lg font-semibold tracking-tight text-slate-950" %>
+
+        <div class="flex items-center gap-3 text-sm">
+          <% if logged_in? %>
+            <span class="hidden text-slate-600 sm:inline"><%= current_user.name %></span>
+            <%= link_to "Nova tarefa", new_task_path, class: "rounded-md bg-slate-900 px-3 py-2 font-medium text-white hover:bg-slate-700" %>
+            <%= button_to "Sair", session_path, method: :delete, class: "rounded-md border border-slate-300 px-3 py-2 font-medium text-slate-700 hover:bg-slate-100" %>
+          <% else %>
+            <%= link_to "Entrar", new_session_path, class: "font-medium text-slate-700 hover:text-slate-950" %>
+            <%= link_to "Criar conta", new_user_path, class: "rounded-md bg-slate-900 px-3 py-2 font-medium text-white hover:bg-slate-700" %>
+          <% end %>
+        </div>
+      </nav>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <%= render "shared/flash" %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

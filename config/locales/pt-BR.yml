@@ -1,0 +1,31 @@
+pt-BR:
+  date:
+    formats:
+      default: "%d/%m/%Y"
+  time:
+    formats:
+      short: "%d/%m/%Y %H:%M"
+  activerecord:
+    models:
+      user: "Usuário"
+      task: "Tarefa"
+    attributes:
+      user:
+        name: "Nome"
+        email: "E-mail"
+        password: "Senha"
+        password_confirmation: "Confirmação da senha"
+      task:
+        title: "Título"
+        description: "Descrição"
+        status: "Status"
+        priority: "Prioridade"
+        due_date: "Data de vencimento"
+    errors:
+      messages:
+        blank: "não pode ficar em branco"
+        taken: "já está em uso"
+        too_short: "é muito curto"
+        too_long: "é muito longo"
+        invalid: "não é válido"
+        confirmation: "não confere"

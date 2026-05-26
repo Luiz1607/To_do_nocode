@@ -1,0 +1,31 @@
+<% content_for :title, "Minhas tarefas" %>
+
+<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+  <div>
+    <h1 class="text-3xl font-semibold tracking-tight text-slate-950">Minhas tarefas</h1>
+    <p class="mt-2 text-sm text-slate-600">Gerencie suas pendências, prioridades e prazos.</p>
+  </div>
+
+  <%= link_to "Criar tarefa", new_task_path, class: "inline-flex items-center justify-center rounded-md bg-slate-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-700" %>
+</div>
+
+<div class="mt-8 flex flex-wrap gap-2">
+  <% [["all", "Todas"], ["pending", "Pendentes"], ["completed", "Concluídas"]].each do |value, label| %>
+    <% active = @filter == value %>
+    <%= link_to label, tasks_path(filter: value == "all" ? nil : value), class: "rounded-md border px-3 py-2 text-sm font-medium #{active ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"}" %>
+  <% end %>
+</div>
+
+<section class="mt-6">
+  <% if @tasks.any? %>
+    <div class="grid gap-4">
+      <%= render @tasks %>
+    </div>
+  <% else %>
+    <div class="rounded-lg border border-dashed border-slate-300 bg-white p-10 text-center">
+      <h2 class="text-lg font-semibold text-slate-950">Nenhuma tarefa encontrada</h2>
+      <p class="mt-2 text-sm text-slate-600">Crie uma tarefa ou altere o filtro selecionado.</p>
+      <%= link_to "Criar primeira tarefa", new_task_path, class: "mt-5 inline-flex rounded-md bg-slate-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-700" %>
+    </div>
+  <% end %>
+</section>

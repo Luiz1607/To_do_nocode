@@ -1,0 +1,8 @@
+<div data-controller="flash" class="space-y-3">
+  <% flash.each do |type, message| %>
+    <% classes = type.to_s == "alert" ? "border-rose-200 bg-rose-50 text-rose-800" : "border-emerald-200 bg-emerald-50 text-emerald-800" %>
+    <div data-flash-target="message" class="mb-6 rounded-md border px-4 py-3 text-sm font-medium <%= classes %>">
+      <%= message %>
+    </div>
+  <% end %>
+</div>
